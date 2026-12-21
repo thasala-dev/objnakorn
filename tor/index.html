@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/objnakorn/favicon.svg" />
+  <title>เอกสารจำกัดสิทธิ์ · ร่าง TOR โครงการมหานครสีเขียว</title>
+  <style>
+    :root {
+      --navy-950: #061539;
+      --navy-900: #0D2B6B;
+      --navy-700: #15429E;
+      --navy-500: #2563EB;
+      --surface: #ffffff;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif;
+      background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-700) 100%);
+      color: #0f172a;
+    }
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(6, 21, 57, 0.38);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-700);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--navy-950);
+    }
+    .sub {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .form { display: flex; flex-direction: column; gap: 12px; }
+    .label { font-size: 14px; font-weight: 600; color: #1e293b; }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus {
+      border-color: var(--navy-500);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .btn-primary {
+      margin-top: 4px;
+      padding: 12px 16px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    .alert.show { display: block; }
+    .hint {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    .links {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+    .links a { color: var(--navy-700); text-decoration: none; font-weight: 600; }
+    .links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">เข้ารหัส AES-256 · เฉพาะผู้ได้รับสิทธิ์</span>
+    <h1>ร่าง TOR โครงการมหานครสีเขียว</h1>
+    <p class="sub">องค์การบริหารส่วนจังหวัดนครศรีธรรมราช · กรุณากรอกรหัสผ่านเพื่อถอดรหัสเอกสารและดาวน์โหลดไฟล์ Word</p>
+    <div id="err" class="alert" role="alert"></div>
+    <form id="tor-form" class="form">
+      <label for="password" class="label">รหัสผ่านเข้าชมเอกสาร TOR</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        required
+        autofocus
+        autocomplete="current-password"
+        placeholder="กรอกรหัสผ่าน"
+        class="input"
+      />
+      <button id="submit-btn" type="submit" class="btn-primary">ปลดล็อกเอกสาร TOR</button>
+    </form>
+    <p class="hint">เนื้อหาเอกสารและไฟล์ Word ถูกเข้ารหัสก่อนเผยแพร่ ไม่สามารถเปิดอ่านได้หากไม่มีรหัสผ่าน</p>
+    <nav class="links" aria-label="ลิงก์หน้าสาธารณะ">
+      <a href="/objnakorn/">กลับหน้าแรก</a>
+      <a href="/objnakorn/slides/">สไลด์นำเสนอ</a>
+      <a href="/objnakorn/ui/">ต้นแบบหน้าจอ UX/UI</a>
+    </nav>
+  </main>
+  <script>
+    (function () {
+      const ITERATIONS = 310000;
+      const STORAGE_KEY = 'objnakorn_tor_pw';
+      const form = document.getElementById('tor-form');
+      const input = document.getElementById('password');
+      const btn = document.getElementById('submit-btn');
+      const err = document.getElementById('err');
+      let cachedBuf = null;
+
+      function showError(msg) {
+        err.textContent = msg;
+        err.classList.add('show');
+      }
+
+      async function decryptBlob(buf, password) {
+        const bytes = new Uint8Array(buf);
+        if (bytes.length < 48 || String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) !== 'TOR1') {
+          throw new Error('BAD_FORMAT');
+        }
+        const salt = bytes.slice(4, 20);
+        const iv = bytes.slice(20, 32);
+        const ciphertext = bytes.slice(32);
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+        const key = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
+        return new Uint8Array(plain);
+      }
+
+      async function unlock(password, silentFail) {
+        err.classList.remove('show');
+        btn.disabled = true;
+        btn.textContent = 'กำลังตรวจสอบและถอดรหัส...';
+        try {
+          if (!cachedBuf) {
+            const res = await fetch('./payload.enc', { cache: 'no-store' });
+            if (!res.ok) throw new Error('FETCH_FAIL');
+            cachedBuf = await res.arrayBuffer();
+          }
+          const plainBytes = await decryptBlob(cachedBuf, password);
+          const html = new TextDecoder().decode(plainBytes);
+          sessionStorage.setItem(STORAGE_KEY, password);
+          document.open();
+          document.write(html);
+          document.close();
+        } catch (e) {
+          sessionStorage.removeItem(STORAGE_KEY);
+          btn.disabled = false;
+          btn.textContent = 'ปลดล็อกเอกสาร TOR';
+          if (!silentFail) {
+            if (e && e.message === 'FETCH_FAIL') {
+              showError('โหลดข้อมูลเอกสารไม่สำเร็จ กรุณารีเฟรชแล้วลองใหม่');
+            } else {
+              showError('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง');
+            }
+            input.focus();
+            input.select();
+          }
+        }
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const pw = input.value.trim();
+        if (!pw) return;
+        unlock(pw, false);
+      });
+
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        unlock(saved, true);
+      }
+    })();
+  </script>
+</body>
+</html>
